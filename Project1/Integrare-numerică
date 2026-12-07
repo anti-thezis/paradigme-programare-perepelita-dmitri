@@ -1,0 +1,36 @@
+#include <iostream>
+#include <iomanip>
+#include <vector>
+#include <limits>
+
+// 1. Функция f(x) = x^2 + 1
+double f(double x) {
+    return x * x + 1.0;
+}
+
+// Вспомогательная функция для безопасного ввода числа с проверкой потока
+double citeste_numar_real(const char* prompt) {
+    double val;
+    while (true) {
+        std::cout << prompt;
+        if (std::cin >> val) {
+            return val;
+        }
+        std::cout << "Ошибка ввода: введите корректное число.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
+// 2. Ввод и валидация границ интервала [a, b] (условие: a < b)
+void citeste_date(double& a, double& b) {
+    while (true) {
+        a = citeste_numar_real("Введите левую границу интервала a: ");
+        b = citeste_numar_real("Введите правую границу интервала b: ");
+
+        if (a < b) {
+            return;
+        }
+        std::cout << "Ошибка: должно выполняться условие a < b. Повторите ввод.\n";
+    }
+}
