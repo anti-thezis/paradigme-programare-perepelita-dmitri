@@ -34,3 +34,46 @@ void citeste_date(double& a, double& b) {
         std::cout << "Ошибка: должно выполняться условие a < b. Повторите ввод.\n";
     }
 }
+// 3. Вычисление определённого интеграла по составной формуле трапеций
+// h = (b - a) / n
+// I_T = (h / 2) * [ f(x_0) + 2 * sum_{i=1}^{n-1} f(x_i) + f(x_n) ]
+double integrala_trapeze(double a, double b, int n) {
+    if (n <= 0) {
+        return 0.0;
+    }
+
+    double h = (b - a) / static_cast<double>(n);
+    double sum_inner = 0.0;
+
+    for (int i = 1; i < n; ++i) {
+        double x_i = a + static_cast<double>(i) * h;
+        sum_inner += f(x_i);
+    }
+
+    double total = (h / 2.0) * (f(a) + 2.0 * sum_inner + f(b));
+    return total;
+}
+
+// 4. Вывод результата для заданного n и интервала [a, b]
+void afiseaza_rezultat(double a, double b, int n, double rezultat) {
+    std::cout << std::fixed << std::setprecision(6)
+              << "Интервал [" << a << ", " << b << "]"
+              << " | n = " << std::setw(4) << n
+              << " | Приближение I_T = " << rezultat << '\n';
+}
+
+int main() {
+    double a = 0.0;
+    double b = 0.0;
+    const std::vector<int> partitions = {10, 100, 1000};
+
+    citeste_date(a, b);
+
+    std::cout << "\nРезультаты численного интегрирования f(x) = x^2 + 1:\n";
+    for (int n : partitions) {
+        double approx = integrala_trapeze(a, b, n);
+        afiseaza_rezultat(a, b, n, approx);
+    }
+
+    return 0;
+}
