@@ -58,3 +58,50 @@ public:
         }
     }
 };
+// ==================== ТЕСТОВЫЙ КОД ====================
+int main() {
+    NumarComplex z1(3.0, 4.0);
+    NumarComplex z2(1.0, -2.0);
+
+    std::cout << "z1 = ";
+    z1.afiseaza();
+    std::cout << "\nz2 = ";
+    z2.afiseaza();
+    std::cout << "\n\n";
+
+    // Модуль и сопряжённое
+    std::cout << "|z1| = " << z1.modul() << '\n';
+    NumarComplex conj_z1 = z1.conjugat();
+    std::cout << "Conjugat(z1) = ";
+    conj_z1.afiseaza();
+    std::cout << "\n\n";
+
+    // Сложение и умножение через методы
+    NumarComplex suma = z1.aduna(z2);
+    NumarComplex produs = z1.inmulteste(z2);
+
+    std::cout << "z1.aduna(z2) = ";
+    suma.afiseaza();
+    std::cout << "\nz1.inmulteste(z2) = ";
+    produs.afiseaza();
+    std::cout << "\n\n";
+
+    // Проверка перегруженных операторов + и *
+    NumarComplex suma_op = z1 + z2;
+    NumarComplex produs_op = z1 * z2;
+
+    std::cout << "z1 + z2 = ";
+    suma_op.afiseaza();
+    std::cout << "\nz1 * z2 = ";
+    produs_op.afiseaza();
+    std::cout << "\n\n";
+
+    // Проверка неизменности исходных объектов z1 и z2
+    std::cout << "Исходное z1 осталось неизменным: ";
+    z1.afiseaza();
+    std::cout << "\nИсходное z2 осталось неизменным: ";
+    z2.afiseaza();
+    std::cout << '\n';
+
+    return 0;
+}
