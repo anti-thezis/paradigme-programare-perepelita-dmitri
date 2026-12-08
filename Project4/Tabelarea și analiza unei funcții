@@ -1,0 +1,34 @@
+Option Explicit
+
+Public Sub AnalizaFunctie()
+    Dim ws As Worksheet
+    Set ws = ActiveSheet
+
+    Dim a As Double, b As Double, h As Double
+    a = CDbl(ws.Range("B1").Value)
+    b = CDbl(ws.Range("B2").Value)
+    h = CDbl(ws.Range("B3").Value)
+
+    If h <= 0# Then
+        MsgBox "Шаг h должен быть больше 0.", vbExclamation, "Ошибка параметров"
+        Exit Sub
+    End If
+
+    If a > b Then
+        MsgBox "Значение a не должно превышать b.", vbExclamation, "Ошибка параметров"
+        Exit Sub
+    End If
+
+    ' Очищаем предыдущую таблицу и сводную зону
+    Dim lastRow As Long
+    lastRow = ws.Cells(ws.Rows.Count, "D").End(xlUp).Row
+    If lastRow < 2 Then lastRow = 2
+    ws.Range("D1:E" & lastRow).ClearContents
+    ws.Range("D2:E" & lastRow).Interior.ColorIndex = xlNone
+    ws.Range("A5:B9").ClearContents
+    ws.Range("B5:B9").Interior.ColorIndex = xlNone
+
+    ' Заголовки таблицы в столбцах D и E
+    ws.Range("D1").Value = "x"
+    ws.Range("E1").Value = "f(x)"
+    ws.Range("D1:E1").Font.Bold = True
