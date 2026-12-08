@@ -37,3 +37,49 @@ double putere(double x, int n) {
     }
     return x * putere(x, n - 1);
 }
+// Вспомогательная рекурсивная генерация последовательности [current..end] без циклов for/while
+void genereaza_interval_rec(int current, int end, std::vector<int>& acc) {
+    if (current > end) {
+        return;
+    }
+    acc.push_back(current);
+    genereaza_interval_rec(current + 1, end, acc);
+}
+
+std::vector<int> interval_1_to_n(int n) {
+    std::vector<int> result;
+    if (n >= 1) {
+        result.reserve(static_cast<std::size_t>(n));
+        genereaza_interval_rec(1, n, result);
+    }
+    return result;
+}
+
+// Вычисление S(N) через filter -> map -> reduce
+double calculeaza_S(int N) {
+    const std::vector<int> source = interval_1_to_n(N);
+
+    // 1. Filter: оставляем только полные квадраты
+    std::vector<int> patrate;
+    std::copy_if(source.begin(), source.end(), std::back_inserter(patrate), este_patrat_perfect);
+
+    // 2. Map: преобразуем каждый элемент x в 1/x
+    std::vector<double> inverse_list(patrate.size());
+    std::transform(patrate.begin(), patrate.end(), inverse_list.begin(), invers);
+
+    // 3. Reduce: суммируем значения (0.0 — начальный аккумулятор для пустого случая)
+    return std::accumulate(inverse_list.begin(), inverse_list.end(), 0.0, aduna_valori);
+}
+
+int main() {
+    const int N = 100;
+    const double s_val = calculeaza_S(N);
+
+    std::cout << std::fixed << std::setprecision(6);
+    std::cout << "S(" << N << ") = " << s_val << '\n';
+
+    std::cout << "putere(2.0, 5) = " << putere(2.0, 5) << '\n';
+    std::cout << "putere(3.0, 0) = " << putere(3.0, 0) << '\n';
+
+    return 0;
+}
