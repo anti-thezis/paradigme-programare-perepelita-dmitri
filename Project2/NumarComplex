@@ -1,0 +1,60 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+
+// ==================== ОПРЕДЕЛЕНИЕ КЛАССА ====================
+class NumarComplex {
+private:
+    double a; // действительная часть
+    double b; // мнимая часть
+
+public:
+    // Конструктор по умолчанию и параметризованный конструктор
+    NumarComplex(double real = 0.0, double imag = 0.0)
+        : a(real), b(imag) {}
+
+    // Геттеры (полезны для работы с полями без нарушения инкапсуляции)
+    double getReal() const { return a; }
+    double getImag() const { return b; }
+
+    // Модуль |z| = sqrt(a^2 + b^2)
+    double modul() const {
+        return std::sqrt(a * a + b * b);
+    }
+
+    // Сопряжённое число z_bar = a - bi (возвращает новый объект)
+    NumarComplex conjugat() const {
+        return NumarComplex(a, -b);
+    }
+
+    // Сложение: (a + bi) + (c + di) = (a + c) + (b + d)i
+    NumarComplex aduna(const NumarComplex& alt) const {
+        return NumarComplex(a + alt.a, b + alt.b);
+    }
+
+    // Умножение: (a + bi)(c + di) = (ac - bd) + (ad + bc)i
+    NumarComplex inmulteste(const NumarComplex& alt) const {
+        double real_part = a * alt.a - b * alt.b;
+        double imag_part = a * alt.b + b * alt.a;
+        return NumarComplex(real_part, imag_part);
+    }
+
+    // Опциональная перегрузка операторов + и * через те же методы
+    NumarComplex operator+(const NumarComplex& alt) const {
+        return aduna(alt);
+    }
+
+    NumarComplex operator*(const NumarComplex& alt) const {
+        return inmulteste(alt);
+    }
+
+    // Форматированный вывод: например "3 + 4i" или "3 - 4i"
+    void afiseaza(std::ostream& os = std::cout) const {
+        os << a;
+        if (b >= 0.0) {
+            os << " + " << b << "i";
+        } else {
+            os << " - " << (-b) << "i";
+        }
+    }
+};
