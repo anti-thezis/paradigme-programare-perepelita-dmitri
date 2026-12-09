@@ -32,3 +32,39 @@ Public Sub AnalizaFunctie()
     ws.Range("D1").Value = "x"
     ws.Range("E1").Value = "f(x)"
     ws.Range("D1:E1").Font.Bold = True
+
+    ' Заполнение x (колонка D) и формул f(x) (колонка E)
+    ' Небольшой допуск 1e-12 защищает от погрешности чисел с плавающей точкой при сравнении x_k <= b
+    Dim rowIdx As Long
+    Dim k As Long
+    Dim xVal As Double
+
+    rowIdx = 2
+    k = 0
+    Do
+        xVal = a + CDbl(k) * h
+        If xVal > b + 1e-12 Then Exit Do
+        If xVal > b Then xVal = b
+
+        ws.Cells(rowIdx, "D").Value = xVal
+        ws.Cells(rowIdx, "E").Formula = "=D" & rowIdx & "^2 - 4*D" & rowIdx & " + 3"
+
+        ' Подсветка светло-зелёным, если f(x) = 0
+        If Abs(xVal * xVal - 4# * xVal + 3#) < 1e-9 Then
+            ws.Cells(rowIdx, "E").Interior.Color = RGB(198, 239, 206)
+        End If
+
+        rowIdx = rowIdx + 1
+        k = k + 1
+    Loop
+
+    Dim endRow As Long
+    endRow = rowIdx - 1
+
+    If endRow < 2 Then
+        MsgBox "Не сгенерировано ни одной точки таблицы.", vbInformation, "Результат"
+        Exit Sub
+    End If
+
+    Dim rngF As String
+    rngF = "E2:E" & endRow
