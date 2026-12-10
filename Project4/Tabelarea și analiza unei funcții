@@ -68,3 +68,23 @@ Public Sub AnalizaFunctie()
 
     Dim rngF As String
     rngF = "E2:E" & endRow
+    ' Сводная зона B5:B9 с подписями в колонке A для наглядности
+    ws.Range("A5").Value = "Min f(x):"
+    ws.Range("B5").Formula = "=MIN(" & rngF & ")"
+
+    ws.Range("A6").Value = "Max f(x):"
+    ws.Range("B6").Formula = "=MAX(" & rngF & ")"
+
+    ws.Range("A7").Value = "Average f(x):"
+    ws.Range("B7").Formula = "=AVERAGE(" & rngF & ")"
+
+    ws.Range("A8").Value = "Count > 0:"
+    ws.Range("B8").Formula = "=COUNTIF(" & rngF & ", "">0"")"
+
+    ws.Range("A9").Value = "Roots (f(x)=0):"
+    ws.Range("B9").Formula = "=COUNTIF(" & rngF & ", 0)"
+
+    ws.Columns("A:E").AutoFit
+
+    MsgBox "Таблица и сводка сформированы.", vbInformation, "Готово"
+End Sub
